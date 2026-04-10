@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoodBrew Cafe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#1a0f0d,#2b1d18);
+color:white;
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav h2{
+color:#ffb37a;
+}
+
+.cart{
+background:#ff914d;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:url('https://images.unsplash.com/photo-1498804103079-a6351b050096') center/cover;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:70px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ff914d;}
+to{text-shadow:0 0 25px #ff5e62;}
+}
+
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff914d,#ff5e62);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* SECTIONS */
+section{
+padding:100px 10%;
+text-align:center;
+}
+
+h2{
+color:#ffcc99;
+margin-bottom:30px;
+font-size:40px;
+}
+
+/* MOOD */
+.moods{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.mood{
+padding:12px 20px;
+border-radius:25px;
+background:white;
+color:black;
+cursor:pointer;
+transition:0.3s;
+}
+
+.mood:hover{
+background:#ff914d;
+color:white;
+}
+
+#moodImage{
+margin-top:25px;
+width:70%;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* MENU */
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:#2a1a17;
+border-radius:20px;
+overflow:hidden;
+transition:0.4s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.price{
+color:#ffcc99;
+}
+
+/* ⭐ RATING */
+.stars{
+color:gold;
+font-size:14px;
+margin:5px 0;
+}
+
+/* FOUNDERS */
+.founders{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.founder{
+background:white;
+color:black;
+padding:18px 25px;
+border-radius:15px;
+transition:0.3s;
+}
+
+.founder:hover{
+background:#ff914d;
+color:white;
+transform:scale(1.1);
+}
+
+/* CART */
+.cart-panel{
+position:fixed;
+right:-400px;
+top:0;
+width:320px;
+height:100%;
+background:#111;
+padding:20px;
+transition:0.4s;
+z-index:2000;
+}
+
+.cart-panel.active{
+right:0;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+border-bottom:1px solid #333;
+}
+
+/* SOUND */
+.sound{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#ff914d;
+padding:10px;
+border-radius:50%;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<h2>MoodBrew ☕</h2>
+<div class="cart" onclick="toggleCart()">Cart 🛒 (<span id="count">0</span>)</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>MoodBrew Cafe</h1>
+<p>Brewed for your mood. Designed for your soul.</p>
+</div>
+</section>
+
+<!-- MOOD -->
+<section>
+<h2>Choose Your Mood</h2>
+
+<div class="moods">
+<div class="mood" onclick="changeMood('relax')">Relax ☕</div>
+<div class="mood" onclick="changeMood('work')">Work 💻</div>
+<div class="mood" onclick="changeMood('date')">Date ❤️</div>
+</div>
+
+<img id="moodImage" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb">
+</section>
+
+<!-- MENU -->
+<section>
+<h2>Menu</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+<div class="card-content">
+<h3>Cappuccino</h3>
+<div class="stars">★★★★★</div>
+<div class="price">₹180</div>
+<button class="btn" onclick="add('Cappuccino',180)">Order</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c">
+<div class="card-content">
+<h3>Chocolate Cake</h3>
+<div class="stars">★★★★☆</div>
+<div class="price">₹220</div>
+<button class="btn" onclick="add('Chocolate Cake',220)">Order</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699">
+<div class="card-content">
+<h3>Chocolate Shake</h3>
+<div class="stars">★★★★★</div>
+<div class="price">₹160</div>
+<button class="btn" onclick="add('Chocolate Shake',160)">Order</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625">
+<div class="card-content">
+<h3>Smoothie</h3>
+<div class="stars">★★★★☆</div>
+<div class="price">₹260</div>
+<button class="btn" onclick="add('Smoothie',260)">Order</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FOUNDERS -->
+<section>
+<h2>Meet Our Founders</h2>
+<div class="founders">
+<div class="founder">Aditi</div>
+<div class="founder">Mrudula</div>
+<div class="founder">Yashashri</div>
+<div class="founder">Vedika</div>
+</div>
+</section>
+
+<!-- CART -->
+<div class="cart-panel" id="cart">
+<h2>Your Cart</h2>
+<div id="items"></div>
+<h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<!-- SOUND -->
+<div class="sound" onclick="alert('Cafe sound toggled 🔊')">🔊</div>
+
+<script>
+
+let cart=[];
+let total=0;
+
+function add(name,price){
+cart.push({name,price});
+total+=price;
+document.getElementById("count").innerText=cart.length;
+update();
+}
+
+function update(){
+let box=document.getElementById("items");
+box.innerHTML="";
+cart.forEach(i=>{
+box.innerHTML+=`<div class='cart-item'><span>${i.name}</span><span>₹${i.price}</span></div>`;
+});
+document.getElementById("total").innerText=total;
+}
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active");
+}
+
+function changeMood(m){
+let img=document.getElementById("moodImage");
+
+if(m=="relax") img.src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb";
+if(m=="work") img.src="https://images.unsplash.com/photo-1492724441997-5dc865305da7";
+if(m=="date") img.src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4";
+}
+
+</script>
+
+</body>
+</html>
